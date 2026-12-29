@@ -1,3 +1,3 @@
-# Welcome to my homepage!
+# [kenkenzaii.github.io](https://kenkenzaii.github.io/)
 
-I'm Kendong Liu. Visit [kenkenzaii.github.io](https://kenkenzaii.github.io/) to explore my research, publications, and project demos.
+This is the personal homepage of Kendong Liu. You're welcome to explore his research, publications, and project demos.
