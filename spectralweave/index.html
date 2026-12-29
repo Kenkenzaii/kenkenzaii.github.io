@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Kendong Liu, Yuxin Yao, Junhui Hou">
+  <meta name="citation_title" content="SpectralWeave: A shared spectral framework for Native 4D Mesh Generation">
+  <meta name="citation_author" content="Kendong Liu">
+  <meta name="citation_author" content="Yuxin Yao">
+  <meta name="citation_author" content="Junhui Hou">
+  <meta name="citation_conference_title" content="The Fifteenth International Conference on Learning Representations">
+  <meta name="citation_publication_date" content="2027">
+  <meta name="citation_pdf_url" content="https://openreview.net/pdf?id=eyBA3tXjI0">
+  <meta name="description" content="SpectralWeave aligns spectral coordinates across independently meshed identities for native 4D mesh generation.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:title" content="SpectralWeave: A shared spectral framework for Native 4D Mesh Generation">
+  <meta property="og:description" content="Native 4D mesh generation from an unrigged mesh and a semantic action condition, with the original topology preserved.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kenkenzaii.github.io/spectralweave/">
+  <meta property="og:image" content="https://kenkenzaii.github.io/spectralweave/assets/spectralweave-teaser.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>SpectralWeave: A shared spectral framework for Native 4D Mesh Generation</title>
+  <link rel="icon" href="assets/favicon.svg?v=restored-soft-green-v20" type="image/svg+xml">
+  <link rel="preload" href="vendor/morphany3d/fonts/regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/morphany3d/fonts/bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="alternate" type="application/x-bibtex" href="spectralweave.bib" title="BibTeX">
+  <link rel="stylesheet" href="styles.css?v=bibtex-v27">
+  <script src="script.js?v=bibtex-v12" defer></script>
+  <script src="comparisons-data.js?v=case001-ours-trim3-v9" defer></script>
+  <script src="comparisons.js?v=refined-comparison-details-v19" defer></script>
+  <link rel="canonical" href="https://kenkenzaii.github.io/spectralweave/">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav class="paper-nav" aria-label="Page sections">
+    <div class="container paper-nav-inner">
+      <a class="nav-brand" href="#top" aria-label="SpectralWeave, back to top"><img src="assets/icons/spectral-weave.svg" width="26" height="26" alt=""><span>SpectralWeave</span></a>
+      <div class="section-links">
+        <a href="#showcase">Overview</a>
+        <a href="#abstract">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#results">Results</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main">
+    <header class="paper-header container" id="top">
+      <h1 id="title"><span class="project-name">SpectralWeave:</span> A shared spectral framework for Native 4D Mesh Generation</h1>
+      <p class="venue">ICLR 2027</p>
+      <p class="authors">
+        <a href="/">Kendong Liu</a>
+        <a href="https://yaoyx689.github.io/">Yuxin Yao</a>
+        <a href="https://sites.google.com/site/junhuihoushomepage/">Junhui Hou</a>
+      </p>
+      <p class="affiliation">City University of Hong Kong</p>
+      <div class="publication-links" role="group" aria-label="Project materials">
+        <a class="resource-pill paper" href="https://openreview.net/pdf?id=eyBA3tXjI0" aria-label="Paper (PDF)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5Z M12 2v5h4 M8 11h5 M8 14h5"/></svg>Paper</a>
+        <a class="resource-pill" href="https://openreview.net/forum?id=eyBA3tXjI0"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3h14v11H9l-5 4v-4H3Z M6 7h8 M6 10h5"/></svg>OpenReview</a>
+        <a class="resource-pill" href="https://github.com/Kenkenzaii/SpectralWeave"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5-5 5 5 5 M14 5l5 5-5 5 M12 3l-4 14"/></svg>Code <span class="soon">Soon</span></a>
+      </div>
+    </header>
+
+    <section class="case-showcase container" id="showcase" aria-label="Generation examples" aria-roledescription="carousel" tabindex="0">
+      <p class="showcase-description"><span class="showcase-signature"><img class="paper-icon weave-icon" src="assets/icons/spectral-weave.svg" width="30" height="30" alt="" aria-hidden="true"><strong>SpectralWeave</strong></span> is a <strong>text-guided native 4D generation model</strong> that synthesizes <strong>topology-preserving</strong> animations directly on supplied unrigged meshes through synchronized spectral coordinates.</p>
+      <div class="case-stage">
+        <div class="case-viewport" id="case-slides">
+          <article class="case-slide" id="case-01" role="group" aria-roledescription="slide" aria-label="Case 01, 1 of 4">
+            <video data-src="assets/videos/hero_v13_hha/SpectralWeave_01_HHA.mp4" controls autoplay muted loop playsinline preload="none" aria-label="Case 01 animation" hidden></video>
+            <div class="case-placeholder"><span class="case-watermark" aria-hidden="true">01</span><span class="case-label">Case 01</span><p>Video coming soon</p></div>
+          </article>
+          <article class="case-slide" id="case-02" role="group" aria-roledescription="slide" aria-label="Case 02, 2 of 4" aria-hidden="true" inert hidden>
+            <video data-src="assets/videos/hero_v13_hha/SpectralWeave_03_HHA.mp4" controls autoplay muted loop playsinline preload="none" aria-label="Case 02 animation" hidden></video>
+            <div class="case-placeholder"><span class="case-watermark" aria-hidden="true">02</span><span class="case-label">Case 02</span><p>Video coming soon</p></div>
+          </article>
+          <article class="case-slide" id="case-03" role="group" aria-roledescription="slide" aria-label="Case 03, 3 of 4" aria-hidden="true" inert hidden>
+            <video data-src="assets/videos/hero_v13_hha/SpectralWeave_02_HHA.mp4" controls autoplay muted loop playsinline preload="none" aria-label="Case 03 animation" hidden></video>
+            <div class="case-placeholder"><span class="case-watermark" aria-hidden="true">03</span><span class="case-label">Case 03</span><p>Video coming soon</p></div>
+          </article>
+          <article class="case-slide" id="case-04" role="group" aria-roledescription="slide" aria-label="Case 04, 4 of 4" aria-hidden="true" inert hidden>
+            <video data-src="assets/videos/hero_v13_hha/SpectralWeave_04_HHA.mp4" controls autoplay muted loop playsinline preload="none" aria-label="Case 04 animation" hidden></video>
+            <div class="case-placeholder"><span class="case-watermark" aria-hidden="true">04</span><span class="case-label">Case 04</span><p>Video coming soon</p></div>
+          </article>
+        </div>
+        <button class="case-arrow case-prev" type="button" aria-label="Previous case" aria-controls="case-slides" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="case-arrow case-next" type="button" aria-label="Next case" aria-controls="case-slides" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="case-navigation" hidden>
+        <p class="case-counter" aria-hidden="true"><span id="case-current">01</span><span class="case-divider">/</span>04</p>
+        <div class="case-dots" role="group" aria-label="Choose a case">
+          <button type="button" class="case-dot" aria-label="Show case 01" aria-controls="case-01" aria-pressed="true"><span aria-hidden="true">01</span></button>
+          <button type="button" class="case-dot" aria-label="Show case 02" aria-controls="case-02" aria-pressed="false"><span aria-hidden="true">02</span></button>
+          <button type="button" class="case-dot" aria-label="Show case 03" aria-controls="case-03" aria-pressed="false"><span aria-hidden="true">03</span></button>
+          <button type="button" class="case-dot" aria-label="Show case 04" aria-controls="case-04" aria-pressed="false"><span aria-hidden="true">04</span></button>
+        </div>
+        <span class="case-nav-label">Generation examples</span>
+      </div>
+      <p class="visually-hidden case-announcement" role="status" aria-live="polite" aria-atomic="true">Case 01 of 04.</p>
+    </section>
+
+    <section class="abstract-section paper-section" id="abstract" aria-labelledby="abstract-title">
+      <div class="container">
+        <h2 id="abstract-title"><img class="paper-icon heading-icon" src="assets/icons/document.svg" width="32" height="32" alt="" aria-hidden="true">Abstract</h2>
+        <div class="abstract-copy"><p>Native 4D mesh generation directly animates a supplied, unrigged mesh from a semantic action condition while preserving its native topology. We introduce <strong>SpectralWeave</strong>, to our knowledge, the first spectral generative framework for this challenging task across <em>independently</em> meshed identities. It models surface motion as trajectories of Laplacian coefficients, providing a fixed-size learning space and direct decoding on the supplied vertices without a learned mesh autoencoder. The key difficulty is that independently computed bases assign different coordinate axes to corresponding deformations, making their coefficients incompatible. Bounded, invertible identity adapters constrained by pairwise functional maps align these coefficients while preserving each reconstruction subspace. This factors mesh-dependent coordinate variation out of the generative task, allowing action- and morphology-conditioned diffusion to model mesh trajectories under a consistent coordinate convention. The target adapter and native basis decode generated trajectories into <strong>topology-preserving mesh sequences</strong>, while geometry-aware supervision and deterministic refinement preserve local surface structure. Experiments in separate animal and human domains demonstrate coherent generation on new identities without their motion data, while ablations show that <strong>spectral synchronization</strong> improves cross-identity generalization.</p></div>
+      </div>
+    </section>
+
+    <section class="paper-section container method-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title"><img class="paper-icon heading-icon" src="assets/icons/mesh.svg" width="32" height="32" alt="" aria-hidden="true">Method Overview</h2>
+      <p class="section-intro">SpectralWeave models motion in aligned spectral coordinates and decodes it directly on the supplied mesh.</p>
+      <figure class="method-figure">
+        <a class="method-image-link" href="assets/spectralweave-pipeline.png" target="_blank" rel="noopener" aria-label="View the full-resolution SpectralWeave pipeline image (opens in a new tab)">
+          <img class="method-image" src="assets/spectralweave-pipeline.png" width="1614" height="861" loading="lazy" decoding="async" alt="SpectralWeave pipeline. Shared coordinate construction uses spectral matching and identity-graph synchronization to align native bases. Morphology and action text condition diffusion, followed by native spectral decoding, Graph-DQS, and boundary-aware ARAP to produce a native-topology 4D sequence.">
+        </a>
+        <figcaption><p><strong>Pipeline overview.</strong> Identity adapters, constrained by pairwise functional maps, align independently computed spectral bases. Conditional diffusion generates coefficient trajectories; the target adapter and native basis decode the motion onto the original vertices.</p><a class="figure-full-size" href="assets/spectralweave-pipeline.png" target="_blank" rel="noopener" aria-label="View the pipeline at full resolution (opens in a new tab)"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4M3 13v4h4m10-4v4h-4M7 7l-4-4m10 4 4-4M7 13l-4 4m10-4 4 4"/></svg>Full resolution</a></figcaption>
+      </figure>
+    </section>
+
+    <section class="paper-section container results-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title"><img class="paper-icon heading-icon" src="assets/icons/motion.svg" width="32" height="32" alt="" aria-hidden="true">Results</h2>
+      <p class="section-intro">Video comparisons on 3D meshes generated from images and on unseen test identities.</p>
+      <section class="comparison-section" id="image-to-3d-comparisons" aria-labelledby="image-to-3d-comparisons-title">
+        <div class="comparison-heading">
+          <h3 id="image-to-3d-comparisons-title"><span class="section-letter">A.</span> <span class="comparison-title-text">Comparisons on Image-to-3D Meshes</span></h3>
+          <div class="comparison-tabs" role="tablist" aria-label="Image-to-3D comparison sets"></div>
+        </div>
+        <p class="comparison-description">Comparisons using 3D meshes generated from input images.</p>
+        <p class="comparison-scroll-hint">Scroll horizontally to compare all methods <span aria-hidden="true">↔</span></p>
+        <div class="comparison-media"></div>
+        <noscript><p>Enable JavaScript to view the comparison sets.</p></noscript>
+      </section>
+      <section class="comparison-section" id="test-comparisons" aria-labelledby="test-comparisons-title">
+        <div class="comparison-heading">
+          <h3 id="test-comparisons-title"><span class="section-letter">B.</span> <span class="comparison-title-text">Comparisons on Unseen Test Identities</span></h3>
+          <div class="comparison-tabs" role="tablist" aria-label="Unseen test identity sets"></div>
+        </div>
+        <p class="comparison-description">Comparisons on the test set. <strong>All test identities are unseen during training.</strong></p>
+        <p class="comparison-scroll-hint">Scroll horizontally to compare all methods <span aria-hidden="true">↔</span></p>
+        <div class="comparison-media"></div>
+        <noscript><p>Enable JavaScript to view the comparison sets.</p></noscript>
+      </section>
+    </section>
+
+    <section class="container citation" id="bibtex" aria-labelledby="bibtex-title">
+      <h2 id="bibtex-title">BibTeX</h2>
+      <div class="citation-box">
+        <div class="citation-actions">
+          <a href="spectralweave.bib" download>Download .bib</a>
+          <button type="button" id="copy-bibtex" aria-live="polite" hidden>Copy BibTeX</button>
+        </div>
+        <pre><code id="bibtex-entry">@inproceedings{liu2027spectralweave,
+  title     = {{SpectralWeave}: A shared spectral framework for Native {4D} Mesh Generation},
+  author    = {Kendong Liu and Yuxin Yao and Junhui Hou},
+  booktitle = {The Fifteenth International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=eyBA3tXjI0}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner"><p>Page maintained by <a href="https://github.com/Kenkenzaii">Kenkenzaii</a>.</p><a class="footer-top" href="#top">Back to top<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></a></div>
+  </footer>
+</body>
+</html>
