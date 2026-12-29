@@ -3,70 +3,356 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kendong Liu · Research</title>
-  <meta name="description" content="Selected research by Kendong Liu on 3D shape generation, canonicalization and animation. Project pages, papers and code for SpectralWeave, CANIS, SkelMo and Acc3D.">
+  <title>Kendong Liu</title>
+  <meta name="description" content="Kendong Liu, City University of Hong Kong. Generative models for 3D shapes and their motion.">
+  <meta property="og:title" content="Kendong Liu">
+  <meta property="og:description" content="Generative models for 3D shapes and their motion. City University of Hong Kong.">
+  <meta property="og:image" content="https://kenkenzaii.github.io/assets/img/share.jpg">
+  <meta property="og:url" content="https://kenkenzaii.github.io/">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#FFC32E">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="canonical" href="https://kenkenzaii.github.io/">
 </head>
 <body>
-  <header>
-    <div class="top">
-      <span><img src="mark.svg" width="29" height="29" alt="">Research</span>
-      <a href="https://github.com/Kenkenzaii">GitHub <span aria-hidden="true">↗</span></a>
+  <a class="skip" href="#research">Skip to research</a>
+
+  <header class="hero" id="top">
+    <div class="sheet" aria-hidden="true"></div>
+    <nav aria-label="Main">
+      <a class="mark" href="#top" aria-label="Kendong Liu, top of page">
+        <svg viewBox="0 0 48 48" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><path d="m24 3 19 11-19 11L5 14Z"/><path d="M5 14v20l19 11 19-11V14M24 25v20M5 24l19 11 19-11M14.5 39.5v-20l19-11M33.5 39.5v-20l-19-11"/></svg>
+      </a>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#research">Research</a></li>
+        <li class="wide"><a href="#contact">Contact</a></li>
+        <li><button type="button" id="motion" aria-pressed="false">Pause<span class="wide"> motion</span></button></li>
+      </ul>
+    </nav>
+
+    <img class="still" src="assets/img/cat.webp" width="900" height="900" alt="" hidden>
+    <canvas id="stage" aria-hidden="true"></canvas>
+    <noscript><style>.still{display:block!important}</style></noscript>
+
+    <div class="me" id="about">
+      <div class="who">
+        <img class="portrait" src="assets/img/portrait.jpg" width="600" height="600" alt="Portrait of Kendong Liu">
+        <div>
+          <h1>Kendong Liu</h1>
+          <p class="role">PhD candidate, City University of Hong Kong</p>
+          <ul class="links">
+            <li><a href="mailto:kdliu2-c@my.cityu.edu.hk">Email</a></li>
+            <li><a href="https://scholar.google.com/citations?user=Uh2I5RwAAAAJ">Google Scholar</a></li>
+            <li><a href="https://github.com/Kenkenzaii">GitHub</a></li>
+            <li><a href="https://www.linkedin.com/in/kendong-liu-3810a8458/">LinkedIn</a></li>
+            <li><a href="https://huggingface.co/Kendong">Hugging Face</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="bio">
+        <p>I am a PhD candidate in the Department of Computer Science at City University of Hong Kong, supervised by <a href="https://scholar.google.com/citations?user=j6eefhwAAAAJ&amp;hl=en">Prof. Junhui Hou</a>. I work on 3D generation and animation: <span class="step" data-stage="shape">generating a shape from a single image</span>, <span class="step" data-stage="canonical">putting it into a canonical pose</span>, and <span class="step" data-stage="skeleton">rigging and animating it</span>. Before my PhD I studied at Xidian University for my bachelor’s and master’s degrees. During my master’s I was supervised by <a href="https://web.xidian.edu.cn/mtfeng/index.html">Prof. Mingtao Feng</a> and worked on training saliency detectors with noisy labels. I am interested in generative models, 3D content generation and 4D dynamic generation.</p>
+      </div>
     </div>
-    <h1>Kendong Liu</h1>
-    <p>3D shape generation and animation <span>·</span> City University of Hong Kong</p>
   </header>
+
+  <div class="desk">
   <main>
-    <h2>Selected projects</h2>
-    <article>
-      <img src="images/spectralweave.png" width="1009" height="414" alt="Character meshes performing text-guided motions">
-      <div>
-        <div class="heading"><h3><a href="https://anoymouscell.github.io/spectralweave/">SpectralWeave</a></h3><span>ICLR 2027</span></div>
-        <p>A shared spectral framework for Native 4D Mesh Generation</p>
-        <div class="links">
-          <a href="https://anoymouscell.github.io/spectralweave/">Project <span aria-hidden="true">↗</span></a>
-          <a href="https://openreview.net/pdf?id=eyBA3tXjI0">Paper</a>
-          <a href="https://openreview.net/forum?id=eyBA3tXjI0">OpenReview</a>
-        </div>
+    <section id="news" aria-labelledby="h-news">
+      <h2 id="h-news">News</h2>
+      <dl class="rows">
+        <div><dt>Dec 2026</dt><dd><b>CANIS v1.0 is out!</b> The <a href="https://github.com/Kenkenzaii/canis_official">training and inference code</a> and the <a href="https://huggingface.co/Kendong/CANIS">weights</a> are on GitHub and Hugging Face.</dd></div>
+        <div class="big"><dt>Dec 2026</dt><dd><b>Two papers accepted to ICLR 2027!</b> <a href="#spectralweave">SpectralWeave</a> and <a href="#chainmo">ChainMo</a> both got in. Thanks to all my co-authors!&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+        <div><dt>Nov 2026</dt><dd><b>The <a href="https://huggingface.co/datasets/momoya2000/SkelMo">SkelMo dataset</a> is public.</b> It has 20,316 skeletal motion clips.</dd></div>
+        <div><dt>Aug 2026</dt><dd><b>Two new preprints:</b> <a href="#canis">CANIS</a> and <a href="#gskin">G-Skin</a> are on arXiv.</dd></div>
+        <div class="big"><dt>Jun 2026</dt><dd><b><a href="#skelmo">SkelMo</a> is accepted to ECCV 2026!</b> Congrats to Ye and everyone!&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+                <div class="big"><dt>Aug 2025</dt><dd><b>I received the Outstanding Academic Performance Award</b> for Research Degree Students at CityUHK!&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+        <div class="big"><dt>Jun 2025</dt><dd><b><a href="#pnm">Pixel-level noise mining</a> is published in IEEE TNNLS!</b>&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+        <div class="big"><dt>Feb 2025</dt><dd><b><a href="#acc3d">Acc3D</a> is accepted to CVPR 2025!</b> It makes image-to-3D more than 20 times faster.&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+        <div class="big"><dt>Sep 2024</dt><dd><b>My first NeurIPS paper!</b> <a href="#prefpaint">PrefPaint</a> is accepted to NeurIPS 2024.&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+        <div class="big"><dt>Jul 2024</dt><dd><b>I passed my qualifying exam and became a PhD candidate!</b>&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+        <div><dt>Sep 2023</dt><dd><b>I started my PhD</b> at City University of Hong Kong, supervised by Prof. Junhui Hou.</dd></div>
+        <div class="big"><dt>Mar 2022</dt><dd><b>My first CVPR paper!</b> <a href="#noiself">Learning from pixel-level noisy label</a> is accepted to CVPR 2022.&nbsp;<svg class="yay" viewBox="0 0 28 28" aria-hidden="true"><path d="M14 9V2.6"/><path d="m18.6 10.6 4.4-4.8"/><path d="M19.6 15.4h6"/><path d="m8.4 11.4-4.8-4"/><path d="M8.2 16.4 2.4 18"/><path d="m17.6 19.4 3.4 5.2"/><path d="m11 19.8-2.6 5.4"/></svg></dd></div>
+      </dl>
+    </section>
+
+    <section id="research" aria-labelledby="h-research">
+      <div class="top">
+        <h2 id="h-research">Research</h2>
       </div>
-    </article>
-    <article>
-      <img src="images/canis.jpg" width="480" height="360" alt="A grid of 3D objects including vehicles, animals and furniture">
-      <div>
-        <div class="heading"><h3><a href="https://kenkenzaii.github.io/canis_page/">CANIS</a></h3><span>arXiv 2026</span></div>
-        <p>Generation-Assisted 3D Canonicalization via an Image-Semantic Bridge</p>
-        <div class="links">
-          <a href="https://kenkenzaii.github.io/canis_page/">Project <span aria-hidden="true">↗</span></a>
-          <a href="https://arxiv.org/abs/2608.07256">Paper</a>
-          <a href="https://github.com/Kenkenzaii/canis_official">Code</a>
+
+      <article class="work" id="spectralweave">
+        <figure class="tile" data-tile="spectralweave" style="--paper:#19B691">
+          <a class="pic" href="/spectralweave/" tabindex="-1"><video src="assets/video/spectralweave.mp4" data-anim="assets/video/spectralweave-anim.webp" poster="assets/video/spectralweave.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="A stag, a warrior, a moose and a woman, each generated in motion. As the character walks along a time axis it leaves earlier poses behind, coloured from violet to red."></video><canvas role="img" aria-label="Three animals, a pig, a dog and a giraffe, each coloured by its own spectral basis. The bases align and all three trot along one shared motion curve."></canvas></a>
+          <figcaption><span class="cap">Generated motion over time</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>SpectralWeave</h3><span class="venue">ICLR 2027</span></div>
+          <p class="sub">A shared spectral framework for native 4D mesh generation</p>
+          <p class="tl">We animate an unrigged mesh from a text prompt. The motion is represented as Laplacian coefficients, and the bases of different meshes are aligned so that they share one coordinate system.</p>
+          <p class="au"><b>Kendong Liu</b>, Yuxin Yao, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="/spectralweave/">Project page</a></li>
+            <li><a href="https://openreview.net/pdf?id=eyBA3tXjI0">Paper</a></li>
+            <li><a href="https://github.com/Kenkenzaii/SpectralWeave">Code</a></li>
+            <li><a href="https://openreview.net/forum?id=eyBA3tXjI0">OpenReview</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for SpectralWeave">Copy BibTeX</button></li>
+          </ul>
+          <template>@inproceedings{liu2027spectralweave,
+  title     = {{SpectralWeave}: A Shared Spectral Framework for Native {4D} Mesh Generation},
+  author    = {Kendong Liu and Yuxin Yao and Junhui Hou},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=eyBA3tXjI0}
+}</template>
         </div>
-      </div>
-    </article>
-    <article>
-      <img src="images/skelmo.jpg" width="480" height="360" alt="A 3D character alongside its posed skeleton">
-      <div>
-        <div class="heading"><h3><a href="https://research.davytao.me/skelmo/">SkelMo</a></h3><span>ECCV 2026</span></div>
-        <p>Universal Skeletal Motion Generation for 3D Rigged Shapes</p>
-        <div class="links">
-          <a href="https://research.davytao.me/skelmo/">Project <span aria-hidden="true">↗</span></a>
-          <a href="https://arxiv.org/abs/2606.01518">Paper</a>
-          <a href="https://github.com/MOMOYATW/SkelMo">Code</a>
+      </article>
+      <article class="work" id="chainmo">
+        <figure class="tile" data-tile="chainmo" style="--paper:#304BD8">
+          <a class="pic" href="https://research.davytao.me/chainmo/" tabindex="-1"><video src="assets/video/chainmo.mp4" data-anim="assets/video/chainmo-anim.webp" poster="assets/video/chainmo.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="An eagle, an elephant, a crab, a jaguar, a turtle and a person, each moving as its text prompt describes."></video><canvas role="img" aria-label="A dog’s skeleton, drawn as strings of coloured beads, comes apart. The strings hang side by side from a wooden rail, then reassemble into a round cat and later an elephant."></canvas></a>
+          <figcaption><span class="cap">Text-driven motion on six skeletons</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>ChainMo</h3><span class="venue">ICLR 2027</span></div>
+          <p class="sub">Chain-segment motion modeling across arbitrary skeleton topologies</p>
+          <p class="tl">We split a skeleton into unbranched chains and use one motion token per chain, so the same generator works for rigs with different limbs and joint counts. A decoder then converts the tokens into joint rotations for the target rig.</p>
+          <p class="au">Ye Tao, Yuxin Yao, <b>Kendong Liu</b>, Dapeng Wu, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="https://research.davytao.me/chainmo/">Project page</a></li>
+            <li><a href="https://openreview.net/forum?id=xkVuywbGkJ">Paper</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for ChainMo">Copy BibTeX</button></li>
+          </ul>
+          <template>@inproceedings{tao2027chainmo,
+  title     = {{ChainMo}: Chain-Segment Motion Modeling across Arbitrary Skeleton Topologies},
+  author    = {Ye Tao and Yuxin Yao and Kendong Liu and Dapeng Wu and Junhui Hou},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027},
+  url       = {https://openreview.net/forum?id=xkVuywbGkJ}
+}</template>
         </div>
-      </div>
-    </article>
-    <article>
-      <img src="images/acc3d.jpg" width="480" height="360" alt="Front and side views of a generated 3D rabbit head">
-      <div>
-        <div class="heading"><h3><a href="https://acc3d-object.github.io/">Acc3D</a></h3><span>CVPR 2025</span></div>
-        <p>Accelerating Single Image to 3D Diffusion Models via Edge Consistency Guided Score Distillation</p>
-        <div class="links">
-          <a href="https://acc3d-object.github.io/">Project <span aria-hidden="true">↗</span></a>
-          <a href="https://arxiv.org/abs/2503.15975">Paper</a>
-          <a href="https://github.com/Kenkenzaii/Acc3D">Code</a>
+      </article>
+      <article class="work" id="canis">
+        <figure class="tile" data-tile="canis" style="--paper:#39AAF3">
+          <a class="pic" href="https://kenkenzaii.github.io/canis_page/" tabindex="-1"><video src="assets/video/canis.mp4" data-anim="assets/video/canis-anim.webp" poster="assets/video/canis.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="Fifteen grey 3D models with coordinate axes rotate from random poses into the same upright, forward-facing pose."></video><canvas role="img" aria-label="A wall of fifteen toys in random poses. All of them rotate into the same upright, forward-facing pose."></canvas></a>
+          <figcaption><span class="cap">Random poses aligned to one frame</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>CANIS</h3><span class="venue">Preprint 2026</span></div>
+          <p class="sub">Generation-assisted 3D canonicalization via an image-semantic bridge</p>
+          <p class="tl">CANIS aligns a 3D object to its canonical pose without category templates. It picks one view of the object, generates a proxy in canonical pose from that view, and registers the object to the proxy.</p>
+          <p class="au"><b>Kendong Liu</b>, Yuxin Yao, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="https://kenkenzaii.github.io/canis_page/">Project page</a></li>
+            <li><a href="https://arxiv.org/abs/2608.07256">Paper</a></li>
+            <li><a href="https://github.com/Kenkenzaii/canis_official">Code</a></li>
+            <li><a href="https://huggingface.co/Kendong/CANIS">Weights</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for CANIS">Copy BibTeX</button></li>
+          </ul>
+          <template>@article{liu2026canis,
+  title   = {{CANIS}: Generation-Assisted {3D} Canonicalization via an Image-Semantic Bridge},
+  author  = {Kendong Liu and Yuxin Yao and Junhui Hou},
+  journal = {arXiv preprint arXiv:2608.07256},
+  year    = {2026}
+}</template>
         </div>
+      </article>
+      <article class="work" id="gskin">
+        <figure class="tile" data-tile="gskin" style="--paper:#FF90B7">
+          <a class="pic" href="https://yaoyx689.github.io/GSkin.html" tabindex="-1"><video src="assets/video/gskin.mp4" data-anim="assets/video/gskin-anim.webp" poster="assets/video/gskin.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="Six animated characters, three at a time. A window opens across them and shows the skeleton and the coloured skinning weights that move them, then closes again."></video><canvas role="img" aria-label="A fat tabby cat built from fluffy 3D Gaussians. A skeleton appears inside, coloured skinning weights spread over its body, then the skeleton, the cat and the coloured copy dance side by side in step."></canvas></a>
+          <figcaption><span class="cap">Animated results and skinning weights</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>G-Skin</h3><span class="venue">Preprint 2026</span></div>
+          <p class="sub">Learning to bind 3D Gaussians with generative visual priors</p>
+          <p class="tl">We learn skinning weights that bind 3D Gaussians to a skeleton. Since 3D rigging data is scarce, the training is guided by images from a skeleton-controllable generator.</p>
+          <p class="au">Yuxin Yao, <b>Kendong Liu</b>, Shiqi Zhou, Jiazhi Xia, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="https://yaoyx689.github.io/GSkin.html">Project page</a></li>
+            <li><a href="https://arxiv.org/abs/2608.01726">Paper</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for G-Skin">Copy BibTeX</button></li>
+          </ul>
+          <template>@article{yao2026gskin,
+  title   = {{G-Skin}: Learning to Bind {3D} {Gaussians} with Generative Visual Priors},
+  author  = {Yuxin Yao and Kendong Liu and Shiqi Zhou and Jiazhi Xia and Junhui Hou},
+  journal = {arXiv preprint arXiv:2608.01726},
+  year    = {2026}
+}</template>
+        </div>
+      </article>
+      <article class="work" id="skelmo">
+        <figure class="tile" data-tile="skelmo" style="--paper:#FE8A2B">
+          <a class="pic" href="https://research.davytao.me/skelmo/" tabindex="-1"><video src="assets/video/skelmo.mp4" data-anim="assets/video/skelmo-anim.webp" poster="assets/video/skelmo.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="A bare skeleton walks along a time axis, leaving earlier poses behind, and turns into a girl in a witch hat, then into a small brick creature."></video><canvas role="img" aria-label="A video of a trotting animal. Its motion is lifted out as a 3D skeleton, which then drives a 3D dog, a giraffe and a pig."></canvas></a>
+          <figcaption><span class="cap">Generated skeleton motion and characters</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>SkelMo</h3><span class="venue">ECCV 2026</span></div>
+          <p class="sub">Universal skeletal motion generation for 3D rigged shapes</p>
+          <p class="tl">A diffusion framework that transfers the motion in a 2D driving video to a rigged 3D shape. It is not limited to one type of skeleton.</p>
+          <p class="au">Ye Tao, Yuxin Yao, <b>Kendong Liu</b>, Dapeng Wu, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="https://research.davytao.me/skelmo/">Project page</a></li>
+            <li><a href="https://arxiv.org/abs/2606.01518">Paper</a></li>
+            <li><a href="https://github.com/MOMOYATW/SkelMo">Code</a></li>
+            <li><a href="https://huggingface.co/datasets/momoya2000/SkelMo">Dataset</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for SkelMo">Copy BibTeX</button></li>
+          </ul>
+          <template>@inproceedings{tao2026skelmo,
+  title     = {{SkelMo}: Universal Skeletal Motion Generation for {3D} Rigged Shapes},
+  author    = {Tao, Ye and Yao, Yuxin and Liu, Kendong and Wu, Dapeng and Hou, Junhui},
+  booktitle = {European Conference on Computer Vision (ECCV)},
+  year      = {2026}
+}</template>
+        </div>
+      </article>
+      <article class="work" id="acc3d">
+        <figure class="tile" data-tile="acc3d" style="--paper:#FFC32E">
+          <a class="pic" href="/acc3d/" tabindex="-1"><video src="assets/video/acc3d.mp4" data-anim="assets/video/acc3d-anim.webp" poster="assets/video/acc3d.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="A motorbike, a suit of armour, a skull, a lion king, a lion in a spacesuit and a crate of bread, each made from the one picture above it, turn round. A toy elephant, seen from the front, the side and behind, dances. Then a race against the clock: Acc3D finishes in 0.6 seconds while the baseline is still noise."></video><canvas role="img" aria-label="An input image and a cloud of noise. In two big jumps instead of forty small steps, the noise becomes a 3D object, which then turns all the way round while a second ball is still noise."></canvas></a>
+          <figcaption><span class="cap">3D models generated from single images</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>Acc3D</h3><span class="venue">CVPR 2025</span></div>
+          <p class="sub">Accelerating single image to 3D diffusion models via edge consistency guided score distillation</p>
+          <p class="tl">We distil an image-to-3D diffusion model so that it needs only a few sampling steps. It runs more than 20 times faster, and the shapes are better than those of the original model.</p>
+          <p class="au"><b>Kendong Liu</b>, Zhiyu Zhu, Hui Liu, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="/acc3d/">Project page</a></li>
+            <li><a href="https://arxiv.org/abs/2503.15975">Paper</a></li>
+            <li><a href="https://github.com/Kenkenzaii/Acc3D">Code</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for Acc3D">Copy BibTeX</button></li>
+          </ul>
+          <template>@inproceedings{liu2025acc3d,
+  title     = {{Acc3D}: Accelerating Single Image to {3D} Diffusion Models via Edge Consistency Guided Score Distillation},
+  author    = {Liu, Kendong and Zhu, Zhiyu and Liu, Hui and Hou, Junhui},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  pages     = {18031--18040},
+  year      = {2025}
+}</template>
+        </div>
+      </article>
+      <article class="work" id="prefpaint">
+        <figure class="tile" data-tile="prefpaint" style="--paper:#7B5CE3">
+          <a class="pic" href="/prefpaint/" tabindex="-1"><video src="assets/video/prefpaint.mp4" data-anim="assets/video/prefpaint-anim.webp" poster="assets/video/prefpaint.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="Landscape photos grow outwards from a narrow strip, followed by a table comparing inpainting models."></video><canvas role="img" aria-label="A photo of a dog with both sides missing. Eight possible completions appear, each with its reward score, and the highest-scoring one wins."></canvas></a>
+          <figcaption><span class="cap">Outpainting results and comparison</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head"><h3>PrefPaint</h3><span class="venue">NeurIPS 2024</span></div>
+          <p class="sub">Aligning image inpainting diffusion model with human preference</p>
+          <p class="tl">We fine-tune an inpainting diffusion model with reinforcement learning. The reward model is trained on nearly 51,000 images annotated with human preference.</p>
+          <p class="au"><b>Kendong Liu</b>, Zhiyu Zhu, Chuanhao Li, Hui Liu, Huanqiang Zeng, Junhui Hou</p>
+          <ul class="links">
+            <li><a href="/prefpaint/">Project page</a></li>
+            <li><a href="https://arxiv.org/abs/2410.21966">Paper</a></li>
+            <li><a href="https://github.com/Kenkenzaii/PrefPaint">Code</a></li>
+            <li><a href="https://huggingface.co/spaces/kd5678/prefpaint">Demo</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for PrefPaint">Copy BibTeX</button></li>
+          </ul>
+          <template>@inproceedings{liu2024prefpaint,
+  title     = {{PrefPaint}: Aligning Image Inpainting Diffusion Model with Human Preference},
+  author    = {Liu, Kendong and Zhu, Zhiyu and Li, Chuanhao and Liu, Hui and Zeng, Huanqiang and Hou, Junhui},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume    = {37},
+  pages     = {30554--30589},
+  year      = {2024}
+}</template>
+        </div>
+      </article>
+      <article class="work" id="pnm">
+        <figure class="tile" data-tile="pnm" style="--paper:#F6E7C5">
+          <a class="pic" href="https://doi.org/10.1109/TNNLS.2025.3575255" tabindex="-1"><video src="assets/video/pnm.mp4" data-anim="assets/video/pnm-anim.webp" poster="assets/video/pnm.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="A photo of a cat, a noisy mask whose wrong blocks are found and corrected, and the final mask."></video><canvas role="img" aria-label="A board of small white cubes shows a rough mask with stray pixels. The wrong cubes turn red and hop into a yellow toy mining truck, which drives them away. The clean shape that stays takes on the colours of a frog."></canvas></a>
+          <figcaption><span class="cap">Noisy label corrected during training</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head long"><h3>Pixel-level noise mining</h3><span class="venue">IEEE TNNLS 2025</span></div>
+          <p class="sub">Weakly supervised salient object detection</p>
+          <p class="tl">Salient object detection trained with a single noisy label per image. During training the network finds the wrong pixels in the label and corrects them itself, without an external model.</p>
+          <p class="au"><b>Kendong Liu</b>, Mingtao Feng, Wei Zhao, Jingtao Sun, Weisheng Dong, Yaonan Wang, Ajmal Mian</p>
+          <ul class="links">
+            <li><a href="https://doi.org/10.1109/TNNLS.2025.3575255">Paper</a></li>
+            <li><a href="https://github.com/Kenkenzaii/NoiseMining">Code</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for Pixel-level noise mining">Copy BibTeX</button></li>
+          </ul>
+          <template>@article{liu2025pixel,
+  title   = {Pixel-Level Noise Mining for Weakly Supervised Salient Object Detection},
+  author  = {Liu, Kendong and Feng, Mingtao and Zhao, Wei and Sun, Jingtao and Dong, Weisheng and Wang, Yaonan and Mian, Ajmal},
+  journal = {IEEE Transactions on Neural Networks and Learning Systems},
+  volume  = {36},
+  number  = {10},
+  pages   = {18815--18829},
+  year    = {2025},
+  doi     = {10.1109/TNNLS.2025.3575255}
+}</template>
+        </div>
+      </article>
+      <article class="work" id="noiself">
+        <figure class="tile" data-tile="noiself" style="--paper:#0D7F8B">
+          <a class="pic" href="https://arxiv.org/abs/2204.13456" tabindex="-1"><video src="assets/video/noiself.mp4" data-anim="assets/video/noiself-anim.webp" poster="assets/video/noiself.webp" width="960" height="576" muted loop playsinline preload="none" aria-label="A light field photo of a butterfly, its patchy noisy label, and the clean result."></video><canvas role="img" aria-label="A stack of photos of the same toys, each focused at a different depth, merges into one sharp image. A patchy noisy label is cleaned up and the dog pops out."></canvas></a>
+          <figcaption><span class="cap">Noisy label and our prediction</span><span class="sw" role="group" aria-label="What the picture shows"><button type="button" data-v="result" aria-pressed="true">Result</button><button type="button" data-v="idea" aria-pressed="false">Idea</button></span></figcaption>
+        </figure>
+        <div class="text">
+          <div class="head long"><h3>Learning from pixel-level noisy label</h3><span class="venue">CVPR 2022</span></div>
+          <p class="sub">A new perspective for light field saliency detection</p>
+          <p class="tl">We train light field saliency detection on handcrafted labels, which are cheap but noisy. How each pixel is learned and forgotten during training tells us which labels are unreliable.</p>
+          <p class="au">Mingtao Feng, <b>Kendong Liu</b>, Liang Zhang, Hongshan Yu, Yaonan Wang, Ajmal Mian</p>
+          <ul class="links">
+            <li><a href="https://arxiv.org/abs/2204.13456">Paper</a></li>
+            <li><a href="https://github.com/Kenkenzaii/NoiseLF">Code</a></li>
+            <li><button type="button" class="bib" aria-label="Copy BibTeX for Learning from pixel-level noisy label">Copy BibTeX</button></li>
+          </ul>
+          <template>@inproceedings{feng2022learning,
+  title     = {Learning from Pixel-Level Noisy Label: A New Perspective for Light Field Saliency Detection},
+  author    = {Feng, Mingtao and Liu, Kendong and Zhang, Liang and Yu, Hongshan and Wang, Yaonan and Mian, Ajmal},
+  booktitle = {Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)},
+  year      = {2022}
+}</template>
+        </div>
+      </article>
+    </section>
+
+    <section id="background" class="duo">
+      <div>
+        <h2>Education and service</h2>
+        <dl class="rows">
+          <div><dt>2023–now</dt><dd><b>PhD in Computer Science</b>, City University of Hong Kong<br><small>Supervised by Prof. Junhui Hou. GPA 3.8/4.0.</small></dd></div>
+          <div><dt>2020–2023</dt><dd><b>Master’s in Computer Science</b>, Xidian University<br><small>Supervised by Prof. Mingtao Feng. GPA 3.8/4.0, top 1%.</small></dd></div>
+          <div><dt>2016–2020</dt><dd><b>Bachelor’s in Computer Science</b>, Xidian University<br><small>GPA 3.7/4.0, top 10%. Admitted to the master’s programme without an entrance exam.</small></dd></div>
+          <div><dt>Reviewer</dt><dd><b>Journals:</b> IEEE TIP, TCSVT, TVCG<br><b>Conferences:</b> NeurIPS, CVPR, ICCV</dd></div>
+        </dl>
       </div>
-    </article>
+      <div>
+        <h2>Honours and patent</h2>
+        <dl class="rows">
+          <div><dt>2024–2025</dt><dd><b>Outstanding Academic Performance Award</b> for Research Degree Students, City University of Hong Kong</dd></div>
+          <div><dt>2021–2022</dt><dd><b>National Scholarship</b></dd></div>
+          <div><dt>2018–2019</dt><dd>National Encouragement Scholarship</dd></div>
+          <div><dt>2019</dt><dd>Second Prize, American Mathematical Contest in Modeling</dd></div>
+          <div><dt>2018</dt><dd>Provincial Second Prize, National Undergraduate Mathematical Contest in Modeling</dd></div>
+          <div><dt>2017</dt><dd>Provincial Second Prize, National Undergraduate Mathematics Competition</dd></div>
+          <div><dt>Patent</dt><dd>A method for light field saliency detection using noisy-label supervision, CN&nbsp;202210447954<br><small>Mingtao Feng, <b>Kendong Liu</b>, Liang Zhang, Guangming Zhu, Juan Song, Peiyi Shen</small></dd></div>
+        </dl>
+      </div>
+    </section>
   </main>
+  </div>
+
+  <footer id="contact">
+    <div class="bye">
+      <h2>Contact</h2>
+      <p class="mail"><a href="mailto:kdliu2-c@my.cityu.edu.hk">kdliu2-c@my.cityu.edu.hk</a> <a href="mailto:kenkenliu2@gmail.com">kenkenliu2@gmail.com</a></p>
+      <ul class="links">
+        <li><a href="https://scholar.google.com/citations?user=Uh2I5RwAAAAJ">Google Scholar</a></li>
+        <li><a href="https://github.com/Kenkenzaii">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/kendong-liu-3810a8458/">LinkedIn</a></li>
+        <li><a href="https://huggingface.co/Kendong">Hugging Face</a></li>
+        <li><a href="https://orcid.org/0009-0003-6063-9674">ORCID</a></li>
+        <li><a href="https://dblp.org/pid/319/4669.html">DBLP</a></li>
+      </ul>
+      <p class="where">City University of Hong Kong, Kowloon Tong, Hong Kong</p>
+    </div>
+    <img class="peek" src="assets/img/bye.webp" alt="" loading="lazy">
+  </footer>
+
+  <script src="assets/app.js" defer></script>
 </body>
 </html>
